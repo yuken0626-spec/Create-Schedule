@@ -1,0 +1,25 @@
+<%= form_for @tweet do |f| %>
+  <%= f.label :plan %>
+  <%= f.text_field :plan, :size => 140 %> 
+  <%= f.submit "編集する" %>
+  <br>
+
+<div>
+    <%= f.label :start_time, "予定日時" %>
+    <%= f.datetime_local_field :start_time %>
+    <%= f.submit "編集する" %>
+  </div>
+
+  <%= f.label :do %>
+  <%= f.text_field :do, :size => 140 %> 
+  <%= f.submit "編集する" %>
+<br>
+
+  <%= f.label :tag %>
+  <%= f.text_field :tag, :size => 140 %> 
+  <%= f.submit "編集する" %>
+
+  <div>
+  <%= link_to "マイページに戻る" , tweets_myp_path %>
+  </div>
+<% end %>

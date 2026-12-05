@@ -1,0 +1,30 @@
+<h1>新規タスク作成</h1>
+<%= form_with model: @tweet do |f| %>
+
+<div class="field">
+    <%= f.label :plan, "予定" %>
+    <%= f.text_field :plan, size: 30 %>
+</div>
+
+<div>
+    <%= f.label :start_time, "予定日時" %>
+    <%= f.datetime_local_field :start_time %>
+  </div>
+
+  <div class="field">
+    <%= f.label :do, "詳細" %>
+    <%= f.text_field :do, size: 30 %>
+  </div>
+
+  <div class="field">
+    <%= f.label :tag, "タグ" %>
+    <%= f.text_field :tag, size: 30 %>
+  </div>
+
+  <div>
+  <%= f.submit "タスクを追加する" %>
+  <% end %>
+
+  <div>
+  <%= link_to "マイページに戻る" , tweets_myp_path %>
+  </div>

@@ -1,0 +1,22 @@
+/* カレンダーの全体的な幅を広げる */
+.simple-calendar {
+  width: 100%;
+  max-width: 900px; /* お好みに合わせて調整してください */
+  margin: 0 auto;
+}
+
+/* カレンダーのテーブル全体の枠線やサイズ */
+.simple-calendar table {
+  width: 100%;
+  height: 600px; /* カレンダー全体の高さを調整 */
+  border-collapse: collapse;
+}
+
+/* 各日付のマス（セル）の大きさを確保 */
+.simple-calendar th,
+.simple-calendar td {
+  height: 100px; /* マスの高さを広げる */
+  vertical-align: top;
+  border: 1px solid #ddd;
+  padding: 8px;
+}

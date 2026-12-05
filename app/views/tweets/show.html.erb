@@ -1,0 +1,12 @@
+<div class="tweet">
+  <p><%= @tweet.plan %></p>
+    <p><%= @tweet.starttime_one %></p>
+    <p><%= @tweet.endtime_one %></p>
+    <p><%= @tweet.start_time %></p>
+    <p><%= @tweet.do %></p>
+    <p><%= @tweet.tag %></p>
+  <p><%= @tweet.created_at %></p>
+</div>
+<%= link_to "編集する", edit_tweet_path(@tweet.id) %>
+<%= link_to "マイページに戻る" , tweets_myp_path %>
+<%= link_to "削除する", tweet_path(@tweet.id), data: { turbo_method: :delete } %>

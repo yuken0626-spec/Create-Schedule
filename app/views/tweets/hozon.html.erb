@@ -1,0 +1,49 @@
+<table border="1" style="border-collapse: collapse; width: 100%; margin-top: 15px;">
+  <thead>
+    <tr style="background-color: #f2f2f2;">
+      <th style="padding: 8px; text-align: center;">時間 / 日時</th>
+      <th style="padding: 8px; text-align: left;">予定</th>
+      <th style="padding: 8px; text-align: center;">タグ</th>
+      <th style="padding: 8px; text-align: center;">操作</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% if @tweets.present? %>
+      <% @tweets.each do |tweet| %>
+        <tr>
+          <!-- 時間や日時 -->
+          <td style="padding: 8px; text-align: center; white-space: nowrap;">
+            <%= tweet.start_time.strftime("%H:%M") if tweet.start_time.respond_to?(:strftime) %>
+          </td>
+
+          <!-- 予定のタイトル（詳細ページへのリンク） -->
+          <td style="padding: 8px;">
+            <%= link_to tweet.plan, tweet_path(tweet) %>
+          </td>
+
+          <!-- タグ -->
+          <td style="padding: 8px; text-align: center;">
+            <%= tweet.tag %>
+          </td>
+
+          <!-- 編集・削除などの操作 -->
+          <td style="padding: 8px; text-align: center; white-space: nowrap;">
+            <%= link_to "詳細", tweet_path(tweet), style: "margin-right: 5px;" %>
+            <%= link_to "編集", edit_tweet_path(tweet), style: "margin-right: 5px;" %>
+            <%= link_to "削除", tweet_path(tweet), data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" } %>
+          </td>
+        </tr>
+      <% end %>
+    <% else %>
+      <tr>
+        <td colspan="4" style="padding: 15px; text-align: center; color: #777;">
+          この日の予定はありません。
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<div style="margin-top: 20px;">
+  <%= link_to "カレンダーに戻る", tweets_myp_path %>
+</div>

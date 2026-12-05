@@ -1,0 +1,24 @@
+<h1>グループ共有カレンダー</h1>
+
+<div style="margin-bottom: 15px;">
+  <%= link_to "マイページに戻る", tweets_myp_path %>
+</div>
+
+<!-- カレンダーの表示 -->
+<%= month_calendar(events: @tweets) do |date, tweets| %>
+  <!-- 日付の数字 -->
+  <div class="day-number">
+    <%= date.day %>
+  </div>
+
+  <!-- その日の予定一覧 -->
+  <div class="tweets-container">
+    <% tweets.each do |tweet| %>
+      <div class="tweet-item" style="font-size: 0.85rem; margin-top: 4px; padding: 2px 4px; background-color: #f0f0f0; border-radius: 4px;">
+        <!-- 誰の予定か ＋ 予定の内容 -->
+        <span style="color: #666; font-size: 0.75rem;"><%= tweet.user.email.split('@').first if tweet.user %>:</span>
+        <%= tweet.plan %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
