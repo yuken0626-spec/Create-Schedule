@@ -1,12 +1,58 @@
-<div class="tweet">
-  <p><%= @tweet.plan %></p>
-    <p><%= @tweet.starttime_one %></p>
-    <p><%= @tweet.endtime_one %></p>
-    <p><%= @tweet.start_time %></p>
-    <p><%= @tweet.do %></p>
-    <p><%= @tweet.tag %></p>
-  <p><%= @tweet.created_at %></p>
+<div class="show-task-page" style="background-image: url('<%= asset_path("detail_bg.jpg") %>');">
+  <div class="show-task-card">
+    <div class="show-task-header">
+      <h1 class="show-task-title">予定の詳細</h1>
+    </div>
+
+    <div class="show-task-body">
+      <div class="show-task-list">
+        <div class="show-task-row">
+          <div class="show-task-label">予定</div>
+          <div class="show-task-value"><%= @tweet.plan.presence || "未設定" %></div>
+        </div>
+
+        <div class="show-task-row">
+          <div class="show-task-label">予定日時</div>
+          <div class="show-task-value">
+            <% if @tweet.start_time.respond_to?(:strftime) %>
+              <%= @tweet.start_time.strftime("%Y/%m/%d %H:%M") %>
+            <% elsif @tweet.start_time.present? %>
+              <%= @tweet.start_time %>
+            <% else %>
+              未設定
+            <% end %>
+            <% if @tweet.starttime_one.present? || @tweet.endtime_one.present? %>
+              <span class="show-task-subtime">
+                （<%= @tweet.starttime_one %><%= " 〜 #{@tweet.endtime_one}" if @tweet.endtime_one.present? %>）
+              </span>
+            <% end %>
+          </div>
+        </div>
+
+        <div class="show-task-row">
+          <div class="show-task-label">詳細</div>
+          <div class="show-task-value show-task-multiline"><%= @tweet.do.presence || "なし" %></div>
+        </div>
+
+        <div class="show-task-row">
+          <div class="show-task-label">タグ</div>
+          <div class="show-task-value">
+            <% if @tweet.tag.present? %>
+              <span class="show-task-tag"><%= @tweet.tag %></span>
+            <% else %>
+              <span class="show-task-empty">なし</span>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <div class="show-task-actions">
+        <div class="show-task-buttons">
+          <%= link_to "編集する", edit_tweet_path(@tweet.id), class: "show-task-btn show-task-btn-edit" %>
+          <%= link_to "削除する", tweet_path(@tweet.id), data: { turbo_method: :delete, turbo_confirm: "本当に削除しますか？" }, class: "show-task-btn show-task-btn-delete" %>
+        </div>
+        <%= link_to "マイページに戻る", tweets_myp_path, class: "show-task-back" %>
+      </div>
+    </div>
+  </div>
 </div>
-<%= link_to "編集する", edit_tweet_path(@tweet.id) %>
-<%= link_to "マイページに戻る" , tweets_myp_path %>
-<%= link_to "削除する", tweet_path(@tweet.id), data: { turbo_method: :delete } %>

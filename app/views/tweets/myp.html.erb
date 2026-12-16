@@ -1,82 +1,121 @@
-<div class="header-container" style="display: flex; justify-content: space-between; align-items: center; max-width: 900px; margin: 0 auto 20px auto;">
-<%= link_to 'ログアウト', destroy_user_session_path, data: { turbo_method: :delete } %>
+<div class="myp-page" style="background-image: url('<%= asset_path("myp_bg.jpg") %>');">
+  <div class="myp-container">
+    <!-- 左上タイトルエリア -->
+    <header class="myp-header">
+      <div class="myp-brand">
+        <span class="myp-brand-dot"></span>
+        <span class="myp-brand-text">スケジュールシート</span>
+      </div>
 
-<div class="tag-filter-dropdown" style="position: relative;">
-    <details style="cursor: pointer;">
-      <summary style="padding: 6px 12px; background: #f0f0f0; border: 1px solid #ccc; border-radius: 4px; font-weight: bold; list-style: none;">
-         タグ絞り込み
-      </summary>
-      
-     
-      <div style="position: absolute; top: 100%; left: 0; background: white; border: 1px solid #ccc; border-radius: 4px; padding: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); z-index: 10; min-width: 120px; display: flex; flex-direction: column; gap: 6px;">
-        <%= link_to "すべて", tweets_myp_path, style: "text-decoration: none; color: #333; padding: 4px; border-radius: 2px;" %>
-        <% @tags.each do |t| %>
-          <% if t.present? %>
-            <%= link_to t, tweets_myp_path(tag: t, search: params[:search]), style: "text-decoration: none; color: #333; padding: 4px; border-radius: 2px;" %>
-          <% end %>
+      <!-- 右上ログアウトボタン -->
+      <div class="myp-top-actions">
+        <%= link_to "ログアウト", destroy_user_session_path, data: { turbo_method: :delete }, class: "myp-logout-btn" %>
+      </div>
+    </header>
+
+    <!-- 年月・コントロールバー -->
+    <div class="myp-toolbar">
+      <div class="myp-month-block">
+        <div class="myp-sub-label">WEEKLY PLANNER</div>
+       <% current_month = params[:start_date].present? ? Date.parse(params[:start_date]) : Date.current %>
+       <h1 class="myp-month-title"><%= current_month.strftime("%Y年 %-m月") %></h1>
+      </div>
+
+      <!-- 中央：タグ絞り込み -->
+      <div class="myp-filter-area">
+        <details class="myp-tag-details">
+          <summary class="myp-tag-btn">タグ絞り込み</summary>
+          <div class="myp-tag-menu">
+            <%= link_to "すべて", tweets_myp_path, class: "myp-tag-item" %>
+            <% @tags.each do |t| %>
+              <% if t.present? %>
+                <%= link_to t, tweets_myp_path(tag: t, search: params[:search]), class: "myp-tag-item" %>
+              <% end %>
+            <% end %>
+          </div>
+        </details>
+      </div>
+
+      <!-- 右側：検索フォーム -->
+      <div class="myp-search-area">
+        <%= form_with url: tweets_myp_path, method: :get, local: true, class: "myp-search-form" do %>
+          <%= text_field_tag :search, params[:search], class: "myp-search-input" %>
+          <%= submit_tag "検索する", class: "myp-search-btn" %>
         <% end %>
       </div>
-    </details>
-  </div>
-
- <%= form_with url: tweets_myp_path, method: :get do %>
-  <%= text_field_tag :search, params[:search] %>
-  <%= submit_tag "検索する" %>
- </div>
-<% end %>
-
-<h2>カレンダーを共有する</h2>
-
-<%= form_with scope: :calendar_share,
-              url: calendar_shares_path,
-              method: :post do |f| %>
-  <div>
-    <%= f.label :email, "共有相手のメールアドレス" %>
-    <%= f.email_field :email, required: true %>
-  </div>
-
-  <%= f.submit "カレンダーを共有する" %>
-<% end %>
-
-<h3>共有している相手</h3>
-<% if @calendar_shares_given.present? %>
-<% @calendar_shares_given.each do |share| %>
-  <div>
-    <%= share.shared_with.email %>
-
-    <%= button_to "共有を解除する",
-                  calendar_share_path(share),
-                  method: :delete %>
-  </div>
-<% end %>
-<% end %>
-
-<h3>共有されているカレンダー</h3>
-<% if @calendar_owners.present? %>
-<% @calendar_owners.each do |owner| %>
-  <div>
-    <%= link_to "#{owner.email}のカレンダー",
-                shared_calendar_path(user_id: owner.id) %>
-  </div>
-<% end %>
-<% end %>
-
-
-<%= month_calendar events: @calendar_tweets do |date, tweets| %>
-  <div>
-    <%= date.day %>
-     <div style="display: flex; justify-content: space-between; align-items: center;">
-      <span style="font-weight: bold;">
-      <%= link_to "追加", new_tweet_path(start_time: date), style: "font-size: 12px;" %>
     </div>
-    <div>
-      <%= link_to "詳細を見る", hozon_tweets_path(date: date), style: "font-size: 12px;" %>
-    </div>
-  </div>
 
-  <% tweets.each do |tweet| %>
-    <div>
-      <%= link_to tweet.plan, tweet_path(tweet) %>
-    </div>
-  <% end %>
-<% end %>
+    <!-- メインのカレンダーグリッド -->
+    <section class="myp-calendar-section">
+      <%= month_calendar events: @calendar_tweets do |date, tweets| %>
+        <div class="myp-day-cell">
+          <div class="myp-day-top">
+            <span class="myp-day-number"><%= date.day %></span>
+            <span class="myp-day-links">
+              <%= link_to "追加", new_tweet_path(start_time: date), class: "myp-day-link" %>
+              <%= link_to "予定一覧", hozon_tweets_path(date: date), class: "myp-day-link" %>
+            </span>
+          </div>
+
+          <div class="myp-day-events">
+            <% tweets.each do |tweet| %>
+              <div class="myp-event-item">
+                <%= link_to tweet.plan, tweet_path(tweet), class: "myp-event-link" %>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      <% end %>
+    </section>
+
+    <!-- カレンダー下部のメモ欄（今後DB保存などに拡張しやすいよう独立エリア化） -->
+    <section class="myp-memo-section">
+      <div class="myp-memo-box">
+        <div class="myp-memo-heading">今週のメモ</div>
+        <textarea class="myp-memo-textarea" placeholder="メモ" rows="3"></textarea>
+      </div>
+    </section>
+
+    <!-- カレンダー共有エリア（既存の機能を保持） -->
+    <section class="myp-share-section">
+      <h2 class="myp-share-heading">カレンダーを共有する</h2>
+
+      <%= form_with scope: :calendar_share, url: calendar_shares_path, method: :post, local: true, class: "myp-share-form" do |f| %>
+        <div class="myp-share-field">
+          <%= f.label :email, "共有相手のメールアドレス", class: "myp-share-label" %>
+          <%= f.email_field :email, required: true, class: "myp-share-input" %>
+        </div>
+        <%= f.submit "カレンダーを共有する", class: "myp-share-submit" %>
+      <% end %>
+
+      <div class="myp-share-lists">
+        <div class="myp-share-col">
+          <h3 class="myp-share-subheading">共有している相手</h3>
+          <% if @calendar_shares_given.present? %>
+            <% @calendar_shares_given.each do |share| %>
+              <div class="myp-share-row">
+                <span><%= share.shared_with.email %></span>
+                <%= button_to "共有を解除する", calendar_share_path(share), method: :delete, class: "myp-share-remove-btn" %>
+              </div>
+            <% end %>
+          <% else %>
+            <p class="myp-share-empty">共有中の相手はありません</p>
+          <% end %>
+        </div>
+
+        <div class="myp-share-col">
+          <h3 class="myp-share-subheading">共有されているカレンダー</h3>
+          <% if @calendar_owners.present? %>
+            <% @calendar_owners.each do |owner| %>
+              <div class="myp-share-row">
+                <%= link_to "#{owner.email}のカレンダー", shared_calendar_path(user_id: owner.id), class: "myp-share-owner-link" %>
+              </div>
+            <% end %>
+          <% else %>
+            <p class="myp-share-empty">共有されているカレンダーはありません</p>
+          <% end %>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

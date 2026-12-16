@@ -1,30 +1,36 @@
-<h1>新規タスク作成</h1>
-<%= form_with model: @tweet do |f| %>
+<div class="new-task-page" style="background-image: url('<%= asset_path("new_bg.jpg") %>');">
+  <div class="new-task-card">
+    <div class="new-task-header">
+      <h1 class="new-task-title">新規タスク作成</h1>
+    </div>
 
-<div class="field">
-    <%= f.label :plan, "予定" %>
-    <%= f.text_field :plan, size: 30 %>
+    <div class="new-task-body">
+      <%= form_with model: @tweet, local: true, class: "new-task-form" do |f| %>
+        <div class="new-task-field">
+          <%= f.label :plan, "予定", class: "new-task-label" %>
+          <%= f.text_field :plan, placeholder: "例：ゼミの資料作成、バイト", class: "new-task-input" %>
+        </div>
+
+        <div class="new-task-field">
+          <%= f.label :start_time, "予定日時", class: "new-task-label" %>
+          <%= f.datetime_local_field :start_time, class: "new-task-input" %>
+        </div>
+
+        <div class="new-task-field">
+          <%= f.label :detail, "詳細", class: "new-task-label" %>
+          <%= f.text_area :detail, rows: 3, class: "new-task-textarea" %>
+        </div>
+
+        <div class="new-task-field">
+          <%= f.label :tag, "タグ", class: "new-task-label" %>
+          <%= f.text_field :tag, placeholder: "例：大学、バイト、サークル", class: "new-task-input" %>
+        </div>
+
+        <div class="new-task-actions">
+          <%= f.submit "タスクを追加する", class: "new-task-submit" %>
+          <%= link_to "マイページに戻る", tweets_myp_path, class: "new-task-back" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
 </div>
-
-<div>
-    <%= f.label :start_time, "予定日時" %>
-    <%= f.datetime_local_field :start_time %>
-  </div>
-
-  <div class="field">
-    <%= f.label :do, "詳細" %>
-    <%= f.text_field :do, size: 30 %>
-  </div>
-
-  <div class="field">
-    <%= f.label :tag, "タグ" %>
-    <%= f.text_field :tag, size: 30 %>
-  </div>
-
-  <div>
-  <%= f.submit "タスクを追加する" %>
-  <% end %>
-
-  <div>
-  <%= link_to "マイページに戻る" , tweets_myp_path %>
-  </div>
