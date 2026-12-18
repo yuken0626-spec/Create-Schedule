@@ -1,6 +1,6 @@
 class TweetsController < ApplicationController
  before_action :authenticate_user!, except: [:top]
-  
+ before_action :set_calendar_shares, only: [:myp]
  def top
  end
 
