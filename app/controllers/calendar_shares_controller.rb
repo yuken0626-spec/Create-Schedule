@@ -3,24 +3,27 @@ class CalendarSharesController < ApplicationController
   before_action :authenticate_user!
 
   def create
-    email = params.require(:calendar_share).permit(:email)[:email]
-    shared_user = User.find_by(email: email)
+  email = params.require(:calendar_share).permit(:email)[:email].to_s.strip.downcase
+  shared_user = User.where("LOWER(email) = ?", email).first
 
-    if shared_user.nil?
-      redirect_to tweets_path, alert: "指定したユーザーが見つかりません"
-      return
-    end
-
-    calendar_share = current_user.calendar_shares_given.build(
-      shared_with: shared_user
-    )
-
-    if calendar_share.save
-      redirect_to tweets_path, notice: "カレンダーを共有しました"
-    else
-      redirect_to tweets_path, alert: calendar_share.errors.full_messages.join(", ")
-    end
+  if shared_user.nil?
+    redirect_back fallback_location: tweets_path, alert: "指定したユーザーが見つかりません"
+    return
   end
+
+  if shared_user == current_user
+    redirect_back fallback_location: tweets_path, alert: "自分自身とは共有できません"
+    return
+  end
+
+  calendar_share = current_user.calendar_shares_given.build(shared_with: shared_user)
+
+  if calendar_share.save
+    redirect_back fallback_location: tweets_path, notice: "カレンダーを共有しました"
+  else
+    redirect_back fallback_location: tweets_path, alert: calendar_share.errors.full_messages.join(", ")
+  end
+end
 
   def show
     @owner = User.find(params[:user_id])
