@@ -8,123 +8,105 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
-.top-page {
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+}
+
+.lp-wrapper {
+  display: flex;
+  width: 100vw;
   min-height: 100vh;
-  background-color: #f2f2f2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 32px;
-  box-sizing: border-box;
-  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
-}
-
-.top-container {
-  display: flex;
-  width: 100%;
-  max-width: 1120px;
-  height: 620px;
-  background-color: #ffffff;
-  border: 1px solid #d0d0d0;
-  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
   overflow: hidden;
+  background: #ffffff;
 }
 
-.top-left {
-  width: 56%;
-  height: 100%;
+.lp-photo {
+  flex: 0 0 58%;
+  min-height: 100vh;
+  background-size: cover;
+  background-position: 20% 50%;
 }
 
-.top-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 15% center;
-  display: block;
-}
-
-.top-right {
-  width: 44%;
-  height: 100%;
-  background-color: #ffffff;
-  border-left: 1px solid #d0d0d0;
+.lp-panel {
+  flex: 1 1 auto;
+  min-height: 100vh;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 40px;
+  padding: 48px 32px;
   box-sizing: border-box;
+  background: #ffffff;
+}
+
+.lp-content {
+  width: 100%;
+  max-width: 340px;
   text-align: center;
 }
 
-.top-catchcopy {
-  font-size: 1.75rem;
+.lp-title {
+  margin: 0 0 44px;
+  font-size: 28px;
+  line-height: 1.35;
   font-weight: 400;
-  line-height: 1.4;
-  color: #111111;
-  margin: 0 0 56px;
+  color: #1f1f1f;
 }
 
-.top-button-group {
+.lp-actions {
   display: flex;
   flex-direction: column;
-  gap: 32px;
-  width: 100%;
-  max-width: 240px;
+  align-items: center;
+  gap: 28px;
 }
 
-.top-btn {
+.lp-btn {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 54px;
-  border-radius: 9999px;
-  font-size: 1.05rem;
-  font-weight: 500;
+  width: 200px;
+  height: 44px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
   text-decoration: none;
   box-sizing: border-box;
-  transition: opacity 0.2s ease, background-color 0.2s ease;
 }
 
-.top-btn-signup {
-  background-color: #08b319;
+.lp-btn--primary {
+  background: #00b31e;
   color: #ffffff;
-  border: 2px solid #08b319;
+  border: 2px solid #00b31e;
 }
 
-.top-btn-signup:hover {
-  opacity: 0.88;
-}
-
-.top-btn-login {
-  background-color: #ffffff;
-  color: #08b319;
-  border: 2px solid #08b319;
-}
-
-.top-btn-login:hover {
-  background-color: #f0fdf1;
+.lp-btn--secondary {
+  background: #ffffff;
+  color: #00b31e;
+  border: 2px solid #00b31e;
 }
 
 @media (max-width: 768px) {
-  .top-container {
+  .lp-wrapper {
     flex-direction: column;
-    height: auto;
   }
 
-  .top-left,
-  .top-right {
+  .lp-photo {
+    flex: none;
     width: 100%;
+    height: 45vh;
+    min-height: 260px;
   }
 
-  .top-left {
-    height: 260px;
-  }
-
-  .top-right {
-    border-left: none;
-    border-top: 1px solid #d0d0d0;
-    padding: 48px 24px;
+  .lp-panel {
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: auto;
+    padding: 36px 24px;
   }
 }
 

@@ -1,20 +1,13 @@
-<div class="top-page">
-  <div class="top-container">
-    <!-- 左半分：画像エリア -->
-    <div class="top-left">
-      <%= image_tag "top_image.jpg", alt: "スケジュール帳とコーヒー", class: "top-image" %>
-    </div>
+<div class="lp-wrapper">
+  <div class="lp-photo" style="background-image: url('<%= asset_path("top_image.jpg") %>');"></div>
 
-    <!-- 右半分：テキストとボタンエリア -->
-    <div class="top-right">
-      <h1 class="top-catchcopy">
-        Create your schedule,<br>
-        find your peace
-      </h1>
+  <div class="lp-panel">
+    <div class="lp-content">
+      <h1 class="lp-title">Create your schedule,<br>find your peace</h1>
 
-      <div class="top-button-group">
-        <%= link_to "新規登録", new_user_registration_path, class: "top-btn top-btn-signup" %>
-        <%= link_to "ログイン", new_user_session_path, class: "top-btn top-btn-login" %>
+      <div class="lp-actions">
+        <%= link_to "新規登録", new_user_registration_path, class: "lp-btn lp-btn--primary" %>
+        <%= link_to "ログイン", new_user_session_path, class: "lp-btn lp-btn--secondary" %>
       </div>
     </div>
   </div>
