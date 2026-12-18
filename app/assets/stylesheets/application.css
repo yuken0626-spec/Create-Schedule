@@ -27,10 +27,11 @@ html, body {
 }
 
 .lp-photo {
-  flex: 0 0 58%;
+  flex: 0 0 55%;
   min-height: 100vh;
+  background-repeat: no-repeat;
   background-size: cover;
-  background-position: 20% 50%;
+  background-position: 10% 5% !important; /* 1つ目（横）を 85%〜100% にすると右寄り、2つ目（縦）で花瓶の切れ具合を調整 */
 }
 
 .lp-panel {
@@ -39,14 +40,14 @@ html, body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 48px 32px;
+  padding: 56px 48px;
   box-sizing: border-box;
   background: #ffffff;
 }
 
 .lp-content {
   width: 100%;
-  max-width: 340px;
+  max-width: 360px;
   text-align: center;
 }
 
@@ -247,159 +248,72 @@ html, body {
 }
 
 /* ログイン・新規登録ページ共通の背景と中央配置 */
-.auth-page {
-  min-height: 100vh;
-  background-color: #f2f2f2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 32px;
-  box-sizing: border-box;
-  font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+.auth-content {
+  width: 100%
+  max-width: 360px;
+  text-align: left;
 }
 
-/* 左右2分割のメイン枠 */
-.auth-container {
-  display: flex;
-  width: 100%;
-  max-width: 1120px;
-  height: 620px;
-  background-color: #ffffff;
-  border: 1px solid #d0d0d0;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
-/* 左半分：写真エリア */
-.auth-left {
-  width: 52%;
-  height: 100%;
-}
-
-.auth-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 10% bottom;
-  display: block;
-}
-
-/* 右半分：フォームエリア */
-.auth-right {
-  width: 48%;
-  height: 100%;
-  background-color: #ffffff;
-  border-left: 1px solid #888888;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 40px;
-  box-sizing: border-box;
-}
-
-/* 見出し「ログイン」 */
 .auth-title {
-  font-size: 2rem;
-  font-weight: 400;
-  color: #111111;
-  margin: 0 0 36px;
-  letter-spacing: 0.05em;
+  margin: 0 0 32px;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+  color: #1f1f1f;
 }
 
-/* フォーム全体の幅調整 */
-.auth-form {
-  width: 100%;
-  max-width: 280px;
-}
-
-/* ラベル＋入力欄の1セット */
 .auth-field {
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
-.auth-label {
+.auth-field label {
   display: block;
-  font-size: 0.95rem;
-  color: #111111;
   margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #2b2b2b;
 }
 
 .auth-input {
   width: 100%;
-  height: 28px;
-  border: 1px solid #333333;
-  background-color: #ffffff;
-  padding: 2px 8px;
-  font-size: 0.95rem;
+  height: 40px;
+  padding: 0 12px;
+  border: 1.5px solid #44b34b;
+  border-radius: 6px;
+  font-size: 14px;
   box-sizing: border-box;
+  background: #ffffff;
 }
 
-/* ログインボタンの配置 */
-.auth-submit-area {
-  margin-top: 32px;
+.auth-actions {
+  margin-top: 28px;
   display: flex;
   justify-content: center;
 }
 
-.auth-btn-submit {
-  width: 210px;
-  height: 48px;
-  background-color: #08b319;
-  color: #ffffff;
+.auth-submit {
+  width: 180px;
+  height: 44px;
   border: none;
-  border-radius: 9999px;
-  font-size: 1.05rem;
-  font-weight: 700;
+  border-radius: 999px;
+  background: #00b31e;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
-  transition: opacity 0.2s ease;
 }
 
-.auth-btn-submit:hover {
-  opacity: 0.88;
-}
-
-/* 下部テキストリンク */
 .auth-links {
-  margin-top: 24px;
+  margin-top: 20px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  font-size: 12px;
 }
 
-.auth-link {
-  color: #111111;
-  font-size: 0.85rem;
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.auth-link:hover {
-  color: #08b319;
-}
-
-/* スマホ画面用 */
-@media (max-width: 768px) {
-  .auth-container {
-    flex-direction: column;
-    height: auto;
-  }
-
-  .auth-left,
-  .auth-right {
-    width: 100%;
-  }
-
-  .auth-left {
-    height: 240px;
-  }
-
-  .auth-right {
-    border-left: none;
-    border-top: 1px solid #888888;
-    padding: 40px 24px;
-  }
+.auth-links a {
+  color: #555555;
 }
 
 /* マイページ背景（木目＋観葉植物） */
